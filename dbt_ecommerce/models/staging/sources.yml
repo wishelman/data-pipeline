@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: raw
+    description: "Bronze layer hasil extract-load dari CSV sumber e-commerce."
+    schema: raw
+    tables:
+      - name: orders
+        description: "Data transaksi mentah level order."
+        columns:
+          - name: order_id
+            description: "Primary key transaksi."
+          - name: customer_id
+            description: "Foreign key menuju pelanggan."
+          - name: product_id
+            description: "Foreign key menuju produk."
+          - name: order_status
+            description: "Status transaksi: delivered, canceled, atau returned."
+          - name: order_purchase_at
+            description: "Waktu transaksi dibuat."
+          - name: order_delivered_at
+            description: "Waktu transaksi diterima pelanggan."
+          - name: order_estimated_at
+            description: "Estimasi waktu pengiriman."
+      - name: products
+        description: "Data mentah katalog produk."
+        columns:
+          - name: product_id
+            description: "Primary key produk."
+          - name: product_category
+            description: "Kategori produk."
+          - name: price
+            description: "Harga produk."
+          - name: freight_value
+            description: "Biaya pengiriman."
+      - name: reviews_logistics
+        description: "Data mentah ulasan pelanggan dan lokasi pengiriman."
+        columns:
+          - name: review_id
+            description: "Primary key ulasan."
+          - name: order_id
+            description: "Foreign key menuju transaksi."
+          - name: customer_city
+            description: "Kota pelanggan."
+          - name: customer_state
+            description: "Provinsi pelanggan."
+          - name: review_score
+            description: "Skor ulasan 1 sampai 5."

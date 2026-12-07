@@ -1,0 +1,21 @@
+name: dbt_ecommerce
+version: "1.0.0"
+config-version: 2
+
+profile: dbt_ecommerce
+
+model-paths: ["models"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - target
+  - dbt_packages
+
+models:
+  dbt_ecommerce:
+    staging:
+      +materialized: view
+      +schema: staging
+    mart:
+      +materialized: table
+      +schema: mart

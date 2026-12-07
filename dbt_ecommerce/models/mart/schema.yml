@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: mart_order_performance
+    description: "Gold layer berisi performa transaksi e-commerce beserta metrik pengiriman dan pendapatan."
+    columns:
+      - name: order_id
+        description: "Primary key transaksi."
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "ID pelanggan."
+        data_tests:
+          - not_null
+      - name: product_id
+        description: "ID produk."
+        data_tests:
+          - not_null
+      - name: order_status
+        description: "Status transaksi."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - delivered
+                - canceled
+                - returned
+      - name: order_purchase_at
+        description: "Waktu transaksi dibuat."
+        data_tests:
+          - not_null
+      - name: delivery_sla_status
+        description: "Status ketepatan waktu pengiriman."
+        data_tests:
+          - not_null
+          - accepted_values:
+              values:
+                - Terlambat
+                - Tepat Waktu
+                - Belum Terkirim
+      - name: review_score
+        description: "Skor ulasan pelanggan 1 sampai 5."
+        data_tests:
+          - accepted_values:
+              values:
+                - 1
+                - 2
+                - 3
+                - 4
+                - 5
+      - name: total_revenue
+        description: "Total pendapatan dari harga produk ditambah biaya pengiriman."
+        data_tests:
+          - not_null
